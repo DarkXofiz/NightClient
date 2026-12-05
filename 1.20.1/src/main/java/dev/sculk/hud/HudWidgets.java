@@ -253,7 +253,7 @@ public final class HudWidgets {
       if (MC.player != null) {
          Collection<StatusEffectInstance> effects = MC.player.getStatusEffects();
          for (StatusEffectInstance effect : effects) {
-            String name = effect.getEffectType().value().getName().getString();
+            String name = effect.getEffectType().getName().getString();
             if (effect.getAmplifier() > 0) {
                name = name + " " + (effect.getAmplifier() + 1);
             }
