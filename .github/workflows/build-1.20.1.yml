@@ -25,7 +25,19 @@ jobs:
         run: |
           chmod +x gradlew
           set -o pipefail
-          ./gradlew build --no-daemon 2>&1 | tee build.log
+          # Maven Central bazen 429 (Too Many Requests) verir; 4 kez tekrar dene.
+          for i in 1 2 3 4; do
+            if ./gradlew build --no-daemon --refresh-dependencies 2>&1 | tee build.log; then
+              exit 0
+            fi
+            if grep -q 'error:' build.log; then
+              echo "Derleme hatasi var, tekrar denemiyorum."
+              exit 1
+            fi
+            echo "Deneme $i basarisiz (muhtemelen ag/429). 40 sn bekleniyor..."
+            sleep 40
+          done
+          exit 1
 
       - name: Hata ozeti
         if: failure()
