@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: 21
 
       - uses: actions/setup-python@v5
         with:
@@ -29,7 +29,7 @@ jobs:
       - name: Jar kontrol
         run: |
           set -euo pipefail
-          f=original/NightClient.jar
+          f=original/Sculk.jar
           test -f "$f" || { echo "HATA: $f yok"; exit 1; }
           echo "Boyut (bayt): $(stat -c%s "$f")"
           if ! unzip -tq "$f" >/dev/null 2>&1; then
@@ -46,7 +46,7 @@ jobs:
       - name: Decompile + remap
         run: |
           set -euo pipefail
-          args=(--jar original/NightClient.jar --root . --project-prefix dev/nightclient/ --yarn "1.20.1+build.10")
+          args=(--jar original/Sculk.jar --root . --project-prefix dev/sculk/ --yarn "1.21.1+build.3")
           if [ "${{ inputs.force }}" = "true" ]; then args+=(--force); fi
           python3 tools/decompile.py "${args[@]}"
 

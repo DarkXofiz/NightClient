@@ -7,11 +7,6 @@ base {
 }
 
 version = project.mod_version
-
-// Jar adında sürüm yazmasın: nightclient.jar
-tasks.withType(AbstractArchiveTask).configureEach {
-    archiveVersion = ''
-}
 group = project.maven_group
 
 repositories {
@@ -46,14 +41,14 @@ loom {
 }
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_17
-    targetCompatibility = JavaVersion.VERSION_17
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
     withSourcesJar()
 }
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = "UTF-8"
-    options.release = 17
+    options.release = 21
     options.warnings = false
     options.compilerArgs += ["-Xmaxerrs", "2000"]
 }

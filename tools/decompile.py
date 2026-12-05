@@ -11,7 +11,7 @@ Verilen jar içinden:
   6. DECOMPILE_REPORT.md yazar.
 
 Kullanım:
-  python3 tools/decompile.py --jar original/NightClient.jar --project-prefix dev/nightclient/ \
+  python3 tools/decompile.py --jar original/Sculk.jar --project-prefix dev/sculk/ \
       --yarn 1.21.1+build.3 [--root .] [--force]
 """
 import argparse
@@ -405,7 +405,7 @@ def main() -> int:
     ap.add_argument("--jar", required=True, type=Path)
     ap.add_argument("--root", default=".", type=Path)
     ap.add_argument("--project-prefix", action="append", required=True,
-                    help="decompile edilecek paket yolu, örn. dev/nightclient/ (birden fazla verilebilir)")
+                    help="decompile edilecek paket yolu, örn. dev/sculk/ (birden fazla verilebilir)")
     ap.add_argument("--yarn", required=True, help="örn. 1.21.1+build.3")
     ap.add_argument("--vineflower", default=VINEFLOWER_VERSION)
     ap.add_argument("--force", action="store_true", help="mevcut src/main/java üzerine yaz")

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "id": "nightclient",
-  "version": "1.1",
-  "name": "NightClient",
-  "description": "NightClient — Minecraft 1.20.1.",
+  "id": "sculk",
+  "version": "1.0.0-beta",
+  "name": "sculk",
+  "description": "sculk client — beta foundation.",
   "authors": [
     "olivia"
   ],
@@ -11,16 +11,16 @@
   "environment": "client",
   "entrypoints": {
     "client": [
-      "dev.nightclient.NightClient"
+      "dev.sculk.SculkClient"
     ]
   },
   "mixins": [
-    "nightclient.mixins.json"
+    "sculk.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=0.14.21",
-    "minecraft": "~1.20.1",
-    "java": ">=17",
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
     "fabric-api": "*"
   }
 }

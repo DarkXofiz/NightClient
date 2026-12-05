@@ -1,0 +1,25 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.sculk.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "Mixin3",
+    "Mixin4",
+    "Mixin5",
+    "Mixin2",
+    "Mixin6",
+    "Mixin1",
+    "Mixin7",
+    "Mixin8",
+    "Mixin9",
+    "Mixin10",
+    "Mixin11",
+    "Mixin13",
+    "Mixin14"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "refmap": "sculk-refmap.json"
+}

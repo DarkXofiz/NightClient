@@ -14,13 +14,13 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: 21
 
       - uses: gradle/actions/setup-gradle@v4
 
       - name: Hazır mı kontrol et
         run: |
-          if ls src/main/java/dev/nightclient/*.java >/dev/null 2>&1; then
+          if ls src/main/java/dev/sculk/*.java >/dev/null 2>&1; then
             echo "hazir"
           else
             echo "::error::src/main/java boş. Önce Bootstrap workflow'unu çalıştır."
@@ -54,6 +54,6 @@ jobs:
       - name: Artifact yükle
         uses: actions/upload-artifact@v4
         with:
-          name: NightClient
+          name: sculk
           path: ${{ steps.pick.outputs.jar }}
           if-no-files-found: error
