@@ -1,4 +1,4 @@
-name: Bootstrap (decompile)
+name: Bootstrap 1.21.1 (decompile)
 
 on:
   workflow_dispatch:
@@ -14,6 +14,9 @@ permissions:
 jobs:
   bootstrap:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 1.21.1
     steps:
       - uses: actions/checkout@v4
 

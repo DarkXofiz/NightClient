@@ -1,7 +1,0 @@
-package dev.nightclient.module.modules.combat;
-
-public final class Fps13 extends AimAssistModule {
-   public Fps13() {
-      super("Aim Assist", "Smoothly aims at the closest player");
-   }
-}

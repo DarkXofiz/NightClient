@@ -1,4 +1,4 @@
-name: Build
+name: Build 1.21.1
 
 on:
   push:
@@ -8,6 +8,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 1.21.1
     steps:
       - uses: actions/checkout@v4
 
@@ -41,19 +44,19 @@ jobs:
           echo "===== HATA TÜRLERİ (sayı, mesaj) ====="
           grep 'error:' build.log | sed -E 's/.*error: //' | sort | uniq -c | sort -rn | head -40 || true
           echo "===== HATALAR (dosya:satır + kod) ====="
-          grep -A1 'error:' build.log | sed -E 's|/home/runner/work/[^/]+/[^/]+/src/main/java/||' | grep -v '^--$' | head -300 || true
+          grep -A1 'error:' build.log | sed -E 's|/home/runner/work/[^/]+/[^/]+/1.21.1/src/main/java/||' | grep -v '^--$' | head -300 || true
 
       - name: Çıktı jar'ını seç
         id: pick
         run: |
           set -euo pipefail
           jar="$(ls build/libs/*.jar | grep -v -e '-dev.jar' -e '-sources.jar' | head -n 1)"
-          echo "jar=$jar" >> "$GITHUB_OUTPUT"
+          echo "jar=1.21.1/$jar" >> "$GITHUB_OUTPUT"
           echo "Jar: $jar"
 
       - name: Artifact yükle
         uses: actions/upload-artifact@v4
         with:
-          name: sculk
+          name: sculk-1.21.1
           path: ${{ steps.pick.outputs.jar }}
           if-no-files-found: error
